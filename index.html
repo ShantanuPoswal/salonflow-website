@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalonFlow — Investor Pitch Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --primary:#6366f1;
+  --primary-dark:#4f46e5;
+  --accent:#06b6d4;
+  --accent2:#f59e0b;
+  --dark:#0a0a1a;
+  --dark2:#111128;
+  --dark3:#1a1a3e;
+  --gray:#94a3b8;
+  --light:#e2e8f0;
+  --white:#ffffff;
+  --green:#10b981;
+  --red:#ef4444;
+  --orange:#f97316;
+  --pink:#ec4899;
+  --gradient:linear-gradient(135deg,#6366f1 0%,#06b6d4 50%,#10b981 100%);
+  --gradient2:linear-gradient(135deg,#f59e0b,#ef4444,#ec4899);
+  --gradient3:linear-gradient(135deg,#6366f1,#ec4899);
+  --glass:rgba(255,255,255,0.05);
+  --glass-border:rgba(255,255,255,0.1);
+  --glow:0 0 60px rgba(99,102,241,0.3);
+}
+
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--white);background:var(--dark);line-height:1.6;overflow-x:hidden}
+
+/* ════════════════════════════════════════════
+   NAV
+   ════════════════════════════════════════════ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(10,10,26,0.8);border-bottom:1px solid var(--glass-border)}
+.nav-brand{font-size:22px;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:8px}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:8px;transition:all .3s}
+.nav-links a:hover{color:var(--white);background:var(--glass)}
+.nav-links a.active{color:var(--white);background:rgba(99,102,241,0.2)}
+
+/* ════════════════════════════════════════════
+   SECTIONS
+   ════════════════════════════════════════════ */
+section{min-height:100vh;position:relative;padding:120px 60px 80px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.container{max-width:1280px;width:100%;margin:0 auto;position:relative;z-index:10}
+
+/* ════════════════════════════════════════════
+   TYPOGRAPHY
+   ════════════════════════════════════════════ */
+.tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:16px;display:inline-block}
+.tag-pill{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;padding:6px 16px;border-radius:100px;background:rgba(99,102,241,0.15);color:var(--primary);border:1px solid rgba(99,102,241,0.3);display:inline-block;margin-bottom:20px}
+
+h1{font-size:clamp(40px,6vw,80px);font-weight:900;letter-spacing:-3px;line-height:1.05;margin-bottom:24px}
+h2{font-size:clamp(32px,4vw,56px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:20px}
+h3{font-size:24px;font-weight:700;margin-bottom:12px}
+h4{font-size:18px;font-weight:700;margin-bottom:8px}
+
+p{color:var(--gray);font-size:17px;max-width:680px;line-height:1.7}
+p.large{font-size:20px;line-height:1.7}
+
+.text-gradient{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.text-gradient2{background:var(--gradient2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.text-gradient3{background:var(--gradient3);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.text-center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* ════════════════════════════════════════════
+   GRID & LAYOUT
+   ════════════════════════════════════════════ */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.gap-40{gap:40px}
+.mt-40{margin-top:40px}
+.mt-60{margin-top:60px}
+.mt-20{margin-top:20px}
+.mb-40{margin-bottom:40px}
+.mb-60{margin-bottom:60px}
+
+/* ════════════════════════════════════════════
+   CARDS
+   ════════════════════════════════════════════ */
+.card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:36px;transition:all .4s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:rgba(99,102,241,0.3);box-shadow:var(--glow)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+
+.card-dark{background:var(--dark2);border:1px solid var(--glass-border);border-radius:20px;padding:32px}
+
+.card-glow{background:var(--dark2);border:1px solid rgba(99,102,241,0.2);border-radius:24px;padding:40px;position:relative;overflow:hidden}
+.card-glow::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 60%);pointer-events:none}
+
+.card-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:24px}
+.icon-blue{background:rgba(99,102,241,0.15);color:var(--primary)}
+.icon-cyan{background:rgba(6,182,212,0.15);color:var(--accent)}
+.icon-green{background:rgba(16,185,129,0.15);color:var(--green)}
+.icon-orange{background:rgba(249,115,22,0.15);color:var(--orange)}
+.icon-pink{background:rgba(236,72,153,0.15);color:var(--pink)}
+.icon-amber{background:rgba(245,158,11,0.15);color:var(--accent2)}
+
+/* ════════════════════════════════════════════
+   STATS
+   ════════════════════════════════════════════ */
+.stat-number{font-size:48px;font-weight:900;letter-spacing:-2px;line-height:1}
+.stat-label{font-size:14px;color:var(--gray);font-weight:500;margin-top:4px}
+.stat-box{text-align:center;padding:32px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px}
+
+/* ════════════════════════════════════════════
+   BARS & CHARTS
+   ════════════════════════════════════════════ */
+.bar-chart{display:flex;flex-direction:column;gap:16px}
+.bar-row{display:flex;align-items:center;gap:16px}
+.bar-label{width:120px;font-size:14px;font-weight:600;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:36px;background:var(--dark3);border-radius:10px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:10px;display:flex;align-items:center;padding-left:12px;font-size:13px;font-weight:700;transition:width 1s ease}
+.bar-value{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:600;color:var(--gray)}
+
+/* ════════════════════════════════════════════
+   TABLE
+   ════════════════════════════════════════════ */
+.table-wrap{overflow-x:auto;border-radius:16px;border:1px solid var(--glass-border)}
+table{width:100%;border-collapse:collapse}
+th{padding:14px 20px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray);background:var(--dark3);border-bottom:1px solid var(--glass-border)}
+td{padding:14px 20px;font-size:15px;border-bottom:1px solid rgba(255,255,255,0.04)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(99,102,241,0.04)}
+.badge{padding:4px 12px;border-radius:100px;font-size:12px;font-weight:700}
+.badge-green{background:rgba(16,185,129,0.15);color:var(--green)}
+.badge-red{background:rgba(239,68,68,0.15);color:var(--red)}
+.badge-blue{background:rgba(99,102,241,0.15);color:var(--primary)}
+.badge-amber{background:rgba(245,158,11,0.15);color:var(--accent2)}
+
+/* ════════════════════════════════════════════
+   TIMELINE
+   ════════════════════════════════════════════ */
+.timeline{position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--accent),var(--green))}
+.tl-item{position:relative;margin-bottom:36px}
+.tl-item::before{content:'';position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid var(--dark);z-index:1}
+.tl-item:nth-child(2)::before{background:var(--accent)}
+.tl-item:nth-child(3)::before{background:var(--green)}
+.tl-item:nth-child(4)::before{background:var(--accent2)}
+.tl-item:nth-child(5)::before{background:var(--pink)}
+
+/* ════════════════════════════════════════════
+   FEATURE LIST
+   ════════════════════════════════════════════ */
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.feature-list li{display:flex;align-items:flex-start;gap:12px;font-size:16px;color:var(--light)}
+.feature-list li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px}
+.check-list li::before{content:'✓';color:var(--green)}
+
+/* ════════════════════════════════════════════
+   BG EFFECTS
+   ════════════════════════════════════════════ */
+.bg-gradient-tl{position:absolute;top:-200px;left:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,0.15) 0%,transparent 70%);pointer-events:none;z-index:1}
+.bg-gradient-br{position:absolute;bottom:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,0.12) 0%,transparent 70%);pointer-events:none;z-index:1}
+.bg-gradient-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,0.08) 0%,transparent 70%);pointer-events:none;z-index:1}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+.bg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.06) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;z-index:0}
+
+/* ════════════════════════════════════════════
+   FLOW DIAGRAM
+   ════════════════════════════════════════════ */
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;justify-content:center}
+.flow-node{padding:14px 24px;background:var(--dark2);border:1px solid var(--glass-border);border-radius:14px;font-size:14px;font-weight:600;text-align:center;min-width:140px}
+.flow-arrow{color:var(--primary);font-size:20px;padding:0 8px;font-weight:700}
+
+/* ════════════════════════════════════════════
+   RBAC CARDS
+   ════════════════════════════════════════════ */
+.role-card{border-radius:20px;padding:32px;border:1px solid var(--glass-border);position:relative;overflow:hidden}
+.role-card .role-badge{position:absolute;top:0;right:0;padding:8px 20px;border-radius:0 20px 0 16px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.role-owner{background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.03));border-color:rgba(99,102,241,0.2)}
+.role-owner .role-badge{background:rgba(99,102,241,0.2);color:var(--primary)}
+.role-admin{background:linear-gradient(135deg,rgba(6,182,212,0.1),rgba(6,182,212,0.03));border-color:rgba(6,182,212,0.2)}
+.role-admin .role-badge{background:rgba(6,182,212,0.2);color:var(--accent)}
+.role-staff{background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(16,185,129,0.03));border-color:rgba(16,185,129,0.2)}
+.role-staff .role-badge{background:rgba(16,185,129,0.2);color:var(--green)}
+.role-customer{background:linear-gradient(135deg,rgba(245,158,11,0.1),rgba(245,158,11,0.03));border-color:rgba(245,158,11,0.2)}
+.role-customer .role-badge{background:rgba(245,158,11,0.2);color:var(--accent2)}
+
+/* ════════════════════════════════════════════
+   DIVIDERS
+   ════════════════════════════════════════════ */
+.divider{height:1px;background:linear-gradient(to right,transparent,var(--glass-border),transparent);margin:60px 0}
+.section-border{border-top:1px solid var(--glass-border)}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════════ */
+@media(max-width:1024px){
+  section{padding:100px 32px 60px}
+  .grid-2{grid-template-columns:1fr;gap:40px}
+  .grid-3{grid-template-columns:1fr 1fr;gap:20px}
+  .grid-4{grid-template-columns:1fr 1fr;gap:16px}
+  h1{font-size:40px;letter-spacing:-1.5px}
+  h2{font-size:34px}
+}
+@media(max-width:640px){
+  section{padding:90px 20px 50px}
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .nav{padding:12px 20px}
+  .nav-links{display:none}
+  .flow{flex-direction:column}
+  .flow-arrow{transform:rotate(90deg)}
+  .bar-label{width:80px;font-size:12px}
+}
+
+/* ════════════════════════════════════════════
+   ANIMATIONS
+   ════════════════════════════════════════════ */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 20px rgba(99,102,241,0.2)}50%{box-shadow:0 0 40px rgba(99,102,241,0.4)}}
+@keyframes gradient-shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+.float{animation:float 6s ease-in-out infinite}
+.pulse-glow{animation:pulse-glow 3s ease-in-out infinite}
+
+/* Scroll-triggered fade */
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Competitor logos placeholder */
+.comp-logo{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0}
+
+/* Pill badges for features */
+.pill{display:inline-block;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;margin:4px}
+.pill-blue{background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.2)}
+.pill-cyan{background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.2)}
+.pill-green{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.2)}
+.pill-amber{background:rgba(245,158,11,0.15);color:#fbbf24;border:1px solid rgba(245,158,11,0.2)}
+.pill-pink{background:rgba(236,72,153,0.15);color:#f472b6;border:1px solid rgba(236,72,153,0.2)}
+
+/* Numbered list */
+.num-list{counter-reset:num;list-style:none;display:flex;flex-direction:column;gap:20px}
+.num-list li{display:flex;align-items:flex-start;gap:16px;font-size:16px;color:var(--light)}
+.num-list li::before{counter-increment:num;content:counter(num,decimal-leading-zero);font-size:14px;font-weight:800;color:var(--primary);background:rgba(99,102,241,0.12);padding:6px 12px;border-radius:10px;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+
+.mono{font-family:'JetBrains Mono',monospace}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-brand">SalonFlow</div>
+  <div class="nav-links">
+    <a href="#hero">Home</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#operations">Operations</a>
+    <a href="#retention">Retention & AI</a>
+    <a href="#rbac">RBAC</a>
+    <a href="#business">Business Model</a>
+    <a href="#market">Market</a>
+    <a href="#competition">Competition</a>
+    <a href="#modules">Modules</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1: HERO / TITLE
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="hero" style="min-height:100vh">
+  <div class="bg-gradient-tl"></div>
+  <div class="bg-gradient-br"></div>
+  <div class="bg-grid"></div>
+  <div class="container text-center">
+    <div class="tag-pill">Investor Pitch Deck · 2026</div>
+    <h1 class="reveal"><span class="text-gradient">SalonFlow</span></h1>
+    <h2 class="reveal" style="font-size:clamp(22px,3vw,36px);font-weight:600;color:var(--light);letter-spacing:-0.5px;margin-bottom:32px">The Operating &amp; Growth Platform<br>for the Salon Economy</h2>
+    <p class="large mx-auto text-center reveal" style="max-width:800px">
+      Combining live booking intelligence, marketplace discovery, AI hair design, NFC loyalty payments, and owner-grade performance analytics to maximize salon utilization and revenue.
+    </p>
+
+    <div class="grid-4 mt-60 reveal">
+      <div class="stat-box">
+        <div class="stat-number text-gradient">9+</div>
+        <div class="stat-label">Product Modules</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number text-gradient">4</div>
+        <div class="stat-label">RBAC Roles</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number text-gradient">24/7</div>
+        <div class="stat-label">Automated Booking</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number text-gradient">AI</div>
+        <div class="stat-label">NanoBanana API</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2: THE PROBLEM
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="problem" class="section-border">
+  <div class="bg-gradient-center"></div>
+  <div class="bg-dots"></div>
+  <div class="container">
+    <div class="tag">Slide 02</div>
+    <h2 class="reveal">The Problem —<br><span class="text-gradient2">A Disconnected, Leaking Ecosystem</span></h2>
+    <p class="large reveal mb-40">The salon industry generates massive revenue, but operations remain stuck in the past. In India alone, <strong style="color:var(--white)">90% of the salon market is unorganized</strong>, leading to severe operational inefficiencies. Nearly <strong style="color:var(--white)">60% of small businesses in the beauty sector shut down within two years</strong>, primarily due to poor financial management and an inability to build customer loyalty.</p>
+
+    <div class="grid-3 reveal">
+      <!-- For Owners -->
+      <div class="card">
+        <div class="card-icon icon-blue">👔</div>
+        <h4 style="color:var(--primary)">For Salon Owners</h4>
+        <p style="font-size:15px">Lost revenue due to unpredictable idle chair time, poor inventory tracking, and disconnected point solutions. No real-time visibility into demand patterns or staff productivity.</p>
+        <div class="mt-20">
+          <span class="pill pill-blue">Revenue Leakage</span>
+          <span class="pill pill-blue">Inventory Waste</span>
+          <span class="pill pill-blue">No Analytics</span>
+        </div>
+      </div>
+
+      <!-- For Customers -->
+      <div class="card">
+        <div class="card-icon icon-cyan">👤</div>
+        <h4 style="color:var(--accent)">For Customers</h4>
+        <p style="font-size:15px">Zero visibility into real-time wait times. Finding the fastest, highest-rated nearby salon is currently impossible without physically walking in or calling each one.</p>
+        <div class="mt-20">
+          <span class="pill pill-cyan">Blind Booking</span>
+          <span class="pill pill-cyan">No Wait Visibility</span>
+          <span class="pill pill-cyan">No Discovery</span>
+        </div>
+      </div>
+
+      <!-- For Staff -->
+      <div class="card">
+        <div class="card-icon icon-green">✂️</div>
+        <h4 style="color:var(--green)">For Staff</h4>
+        <p style="font-size:15px">Unclear schedules, fragmented commission tracking, and high turnover due to a lack of productivity visibility. No performance benchmarks or automated reporting.</p>
+        <div class="mt-20">
+          <span class="pill pill-green">Unclear Schedules</span>
+          <span class="pill pill-green">No Commission Clarity</span>
+          <span class="pill pill-green">High Turnover</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Pain Stats -->
+    <div class="grid-4 mt-60 reveal">
+      <div class="stat-box" style="border-color:rgba(239,68,68,0.3)">
+        <div class="stat-number" style="color:var(--red)">90%</div>
+        <div class="stat-label">Unorganized Salons (India)</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(239,68,68,0.3)">
+        <div class="stat-number" style="color:var(--red)">60%</div>
+        <div class="stat-label">SMB Failure in 2 Years</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(239,68,68,0.3)">
+        <div class="stat-number" style="color:var(--red)">35%</div>
+        <div class="stat-label">Average Idle Chair Time</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(239,68,68,0.3)">
+        <div class="stat-number" style="color:var(--red)">0</div>
+        <div class="stat-label">Real-Time Tools Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3: THE SOLUTION
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="solution" class="section-border">
+  <div class="bg-gradient-tl"></div>
+  <div class="container">
+    <div class="tag">Slide 03</div>
+    <h2 class="reveal">The Solution —<br><span class="text-gradient">An Integrated Ecosystem Flywheel</span></h2>
+    <p class="large reveal mb-40">SalonFlow is not just another CRM. It is a <strong style="color:var(--white)">full-stack business operating system</strong> that connects operations, discovery, loyalty, and performance intelligence into one seamless platform.</p>
+
+    <!-- Flywheel Diagram -->
+    <div class="card-glow text-center mb-60 reveal" style="padding:48px">
+      <h3 style="margin-bottom:32px;color:var(--accent)">The SalonFlow Flywheel</h3>
+      <div class="flow">
+        <div class="flow-node" style="border-color:rgba(99,102,241,0.3)">🔍 Discovery<br><small style="color:var(--gray)">Find nearby salons</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(6,182,212,0.3)">📅 Smart Booking<br><small style="color:var(--gray)">Book via QR / App</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(16,185,129,0.3)">⚡ Live Queue<br><small style="color:var(--gray)">Real-time monitoring</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(245,158,11,0.3)">✂️ Service Delivery<br><small style="color:var(--gray)">Scan & start</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(236,72,153,0.3)">💳 Pay & Earn<br><small style="color:var(--gray)">NFC + loyalty points</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(99,102,241,0.3)">🔁 Retention<br><small style="color:var(--gray)">AI re-engagement</small></div>
+      </div>
+    </div>
+
+    <!-- Three Pillars -->
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-icon icon-blue">⚡</div>
+        <h4>Live Queue Intelligence</h4>
+        <p style="font-size:15px">Online bookings and walk-ins are merged into a single, real-time queue. Customers see live wait times and get suggestions on optimal arrival time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-amber">📊</div>
+        <h4>Yield Optimization Engine</h4>
+        <p style="font-size:15px">Automated discount engines push time-sensitive offers to fill idle chairs, immediately boosting gross profit margins and reducing dead time.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-pink">🔐</div>
+        <h4>Role-Based Access (RBAC)</h4>
+        <p style="font-size:15px">Tailored interfaces for Owners (financials & multi-location), Admins (execution), Staff (assigned workflows), and Customers (discovery & booking).</p>
+      </div>
+    </div>
+
+    <!-- What SalonFlow Is -->
+    <div class="card-glow mt-60 reveal">
+      <div class="grid-2" style="gap:40px">
+        <div>
+          <h3 style="color:var(--accent);margin-bottom:16px">What SalonFlow Actually Is</h3>
+          <p style="font-size:16px;margin-bottom:20px">It digitizes end-to-end salon operations in one place. It handles online booking and walk-ins together in a single live queue. It gives customers visibility into availability and wait-time so they can choose faster options. It gives owners real business control with billing, staff performance, customer flow, and demand optimization.</p>
+          <ul class="feature-list check-list">
+            <li>Combined platform: Operations + Discovery + Loyalty + Intelligence</li>
+            <li>Not just a CRM — a full business operating system</li>
+            <li>Role-based usage: each user sees only what they need</li>
+            <li>Real-time queue + dynamic time slots</li>
+            <li>Push notifications for customers on wait updates</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="color:var(--accent);margin-bottom:16px">Core Problems Solved</h3>
+          <ul class="num-list">
+            <li><div><strong style="color:var(--white)">Idle Slot Revenue Loss</strong><br><span style="color:var(--gray)">Salons lose money due to idle slots and poor demand visibility. Our yield engine auto-fills gaps.</span></div></li>
+            <li><div><strong style="color:var(--white)">Discovery Friction</strong><br><span style="color:var(--gray)">Customers cannot easily compare nearby salons by real-time availability and speed.</span></div></li>
+            <li><div><strong style="color:var(--white)">Manual Process Overhead</strong><br><span style="color:var(--gray)">Manual processes reduce efficiency across booking, billing, and staff tracking.</span></div></li>
+            <li><div><strong style="color:var(--white)">Expensive & Fragmented Tools</strong><br><span style="color:var(--gray)">Existing CRM tools are often expensive, fragmented, and not focused on live utilization optimization.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4: CONSUMER MARKETPLACE — "ZOMATO FOR SALONS"
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="marketplace" class="section-border">
+  <div class="bg-gradient-br"></div>
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="tag">Slide 04</div>
+    <h2 class="reveal">Consumer Marketplace<br><span class="text-gradient3">The "Zomato for Salons"</span></h2>
+    <p class="large reveal mb-40">We are building a powerful consumer-facing discovery engine. Customers can discover, compare, and book salons based on real-time live data — not static listings.</p>
+
+    <div class="grid-2 reveal">
+      <div>
+        <!-- Features -->
+        <div class="card mb-40" style="border-left:3px solid var(--primary)">
+          <h4 style="color:var(--primary)">🔍 Salon Discovery Network</h4>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Customers discover all registered salons near them on an interactive map</li>
+            <li>Compare salons by expected wait-time, distance, ratings, and fastest availability</li>
+            <li>Choose any salon in the network based on convenience and speed</li>
+            <li>Filter and sort by rating, distance, price range, and services offered</li>
+            <li>Data extracted from each salon via background scheduler for real-time accuracy</li>
+          </ul>
+        </div>
+
+        <div class="card mb-40" style="border-left:3px solid var(--accent)">
+          <h4 style="color:var(--accent)">⏱️ Live Wait-Time Monitoring</h4>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Customers browse nearby salons and see live queue length and estimated wait</li>
+            <li>Smart algorithm suggests <strong style="color:var(--white)">exact time to leave your house</strong> to avoid waiting</li>
+            <li>Real-time slot and queue visibility with 10-second polling updates</li>
+            <li>Better conversion from browse-to-book due to complete transparency</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-left:3px solid var(--green)">
+          <h4 style="color:var(--green)">⭐ Reviews & Trust Layer</h4>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Customers can review and rate salons after each visit</li>
+            <li>Ratings help future customers choose better salons</li>
+            <li>Increases quality pressure on salons — drives competition & improvement</li>
+            <li>Verified reviews from actual bookings prevent fake ratings</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="card-glow" style="padding:40px">
+          <h3 style="color:var(--accent);margin-bottom:24px">Dynamic Time Slots</h3>
+          <p style="font-size:15px;margin-bottom:24px">Availability updates in real-time across the platform. If a barber needs a break or is unavailable, an <strong style="color:var(--white)">"unavailable" toggle</strong> instantly reflects across the entire network.</p>
+
+          <!-- Mock dynamic slots -->
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark);border-radius:12px;border:1px solid rgba(16,185,129,0.2)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div>
+              <div style="flex:1"><strong style="font-size:14px">10:00 AM</strong> <span style="color:var(--gray);font-size:13px">— Ravi (Available)</span></div>
+              <span class="badge badge-green">Open</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark);border-radius:12px;border:1px solid rgba(245,158,11,0.2)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--accent2)"></div>
+              <div style="flex:1"><strong style="font-size:14px">10:30 AM</strong> <span style="color:var(--gray);font-size:13px">— Amit (In Service)</span></div>
+              <span class="badge badge-amber">Busy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark);border-radius:12px;border:1px solid rgba(16,185,129,0.2)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div>
+              <div style="flex:1"><strong style="font-size:14px">11:00 AM</strong> <span style="color:var(--gray);font-size:13px">— Priya (Available)</span></div>
+              <span class="badge badge-green">Open</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark);border-radius:12px;border:1px solid rgba(239,68,68,0.2)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--red)"></div>
+              <div style="flex:1"><strong style="font-size:14px">11:30 AM</strong> <span style="color:var(--gray);font-size:13px">— Sunil (On Break)</span></div>
+              <span class="badge badge-red">Unavailable</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--dark);border-radius:12px;border:1px solid rgba(16,185,129,0.2)">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--green)"></div>
+              <div style="flex:1"><strong style="font-size:14px">12:00 PM</strong> <span style="color:var(--gray);font-size:13px">— Ravi (Available)</span></div>
+              <span class="badge badge-green">Open</span>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:16px;background:rgba(99,102,241,0.08);border-radius:12px;border:1px solid rgba(99,102,241,0.15)">
+            <p style="font-size:14px;color:var(--light);margin:0">💡 <strong>Smart Suggestion:</strong> "Leave now (5 min drive) to catch Ravi's 12:00 PM slot with zero wait time."</p>
+          </div>
+        </div>
+
+        <div class="card mt-40" style="border-left:3px solid var(--pink)">
+          <h4 style="color:var(--pink)">🤖 AI Hair Design Preview</h4>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Customers visualize hairstyles before booking using integrated <strong style="color:var(--white)">NanoBanana API</strong></li>
+            <li>Face-shape analysis delivers personalized style recommendations</li>
+            <li>Proven to increase booking conversions by up to <strong style="color:var(--white)">3×</strong> in the beauty sector</li>
+            <li>Supports premium positioning and higher customer satisfaction</li>
+            <li>Customer gets style confidence before walking in</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5: OPERATIONS & SMART AUTOMATION
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="operations" class="section-border">
+  <div class="bg-gradient-tl"></div>
+  <div class="bg-dots"></div>
+  <div class="container">
+    <div class="tag">Slide 05</div>
+    <h2 class="reveal">Unmatched Salon Operations<br><span class="text-gradient">&amp; Smart Automation</span></h2>
+    <p class="large reveal mb-40">We replace fragmented manual processes with seamless digital workflows. Every step — from check-in to billing to staff reporting — is automated and tracked.</p>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-icon icon-cyan">📱</div>
+        <h4>Frictionless Check-In</h4>
+        <p style="font-size:15px">Customers book online or check-in via <strong style="color:var(--white)">QR code</strong> at the storefront. Stylists scan to immediately start the session. Zero idle time for barber.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">🤖</div>
+        <h4>AI Barber Performance Reports</h4>
+        <p style="font-size:15px">An <strong style="color:var(--white)">AI wrapper</strong> automatically generates weekly and monthly analytics for each staff member — services rendered, retail products sold, and overall efficiency for commission payouts.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">📦</div>
+        <h4>Automated Inventory Scheduler</h4>
+        <p style="font-size:15px">For large salons, <strong style="color:var(--white)">backend schedulers</strong> automatically deduct retail products and back-bar consumables as services are performed, alerting management when stock is low.</p>
+      </div>
+    </div>
+
+    <!-- Detailed Operations Breakdown -->
+    <div class="grid-2 mt-60 reveal">
+      <div class="card-glow">
+        <h3 style="color:var(--accent);margin-bottom:20px">📊 Staff Performance Intelligence</h3>
+        <p style="font-size:15px;margin-bottom:20px">Owner receives daily and monthly reports. Reports identify most efficient barber/staff based on productivity metrics. Helps improve staffing decisions, incentives, and training.</p>
+        
+        <!-- Mock Report -->
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr><th>Staff</th><th>Services</th><th>Products Sold</th><th>Revenue</th><th>Rating</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ravi K.</td><td>142</td><td>38</td><td>₹1,82,400</td><td><span class="badge badge-green">4.8 ★</span></td></tr>
+              <tr><td>Amit S.</td><td>128</td><td>22</td><td>₹1,56,200</td><td><span class="badge badge-green">4.6 ★</span></td></tr>
+              <tr><td>Priya M.</td><td>156</td><td>45</td><td>₹2,14,800</td><td><span class="badge badge-green">4.9 ★</span></td></tr>
+              <tr><td>Sunil R.</td><td>89</td><td>12</td><td>₹98,600</td><td><span class="badge badge-amber">3.8 ★</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:13px;color:var(--gray);margin-top:12px">↑ Sample monthly barber performance dashboard — auto-generated by AI wrapper</p>
+      </div>
+
+      <div>
+        <div class="card mb-40">
+          <div class="card-icon icon-orange">⚙️</div>
+          <h4>Background Scheduler Engine</h4>
+          <p style="font-size:15px">A persistent scheduler runs in the background for large salons:</p>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Auto-deducts inventory as services are performed</li>
+            <li>Sends low-stock alerts to management</li>
+            <li>Extracts data from each salon in the network</li>
+            <li>Aggregates metrics for marketplace sorting & filtering</li>
+            <li>Triggers AI analysis for smart report generation</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-icon icon-pink">💰</div>
+          <h4>Billing & Invoicing</h4>
+          <p style="font-size:15px">Complete GST-ready invoicing with service + product breakdowns for every booking. Tracks which customer performed well with loyalty and spending history.</p>
+          <ul class="feature-list" style="margin-top:12px">
+            <li>Automatic invoice generation on service completion</li>
+            <li>Payment tracking — cash, card, UPI, NFC tokens</li>
+            <li>Customer spending history and loyalty tier</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operational Flow -->
+    <div class="card-glow mt-60 reveal text-center" style="padding:48px">
+      <h3 style="margin-bottom:32px;color:var(--accent)">End-to-End Digital Workflow</h3>
+      <div class="flow">
+        <div class="flow-node">📱 Customer Scans<br>QR Code</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">📋 Joins Live<br>Queue</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🔔 Push Notification<br>When Turn Arrives</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">✂️ Barber Scans<br>to Start Service</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">🧾 Auto Invoice<br>Generated</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">💳 NFC / UPI<br>Payment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6: AI-DRIVEN RETENTION & FUTURE GROWTH
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="retention" class="section-border">
+  <div class="bg-gradient-br"></div>
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="tag">Slide 06</div>
+    <h2 class="reveal">AI-Driven Retention<br><span class="text-gradient2">&amp; Future Growth Levers</span></h2>
+    <p class="large reveal mb-40">SalonFlow actively works to bring customers back through automated intelligence. The platform doesn't just manage — it <strong style="color:var(--white)">grows</strong> salon revenue proactively.</p>
+
+    <div class="grid-2 reveal">
+      <div>
+        <!-- Smart WhatsApp Scheduler -->
+        <div class="card-glow mb-40">
+          <h3 style="color:var(--green);margin-bottom:16px">📲 Smart WhatsApp Scheduler</h3>
+          <p style="font-size:15px;margin-bottom:20px">The AI analyzes customer visit patterns and automatically triggers personalized messages.</p>
+          
+          <!-- Mock WhatsApp Messages -->
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="padding:14px 18px;background:rgba(16,185,129,0.08);border-radius:16px 16px 16px 4px;border:1px solid rgba(16,185,129,0.15);max-width:90%">
+              <p style="font-size:14px;color:var(--light);margin:0">Hey Rahul! 👋 It's been 3 weeks since your last haircut at Style Studio. Book now and get <strong>15% off</strong> your next visit! Tap to book → </p>
+            </div>
+            <div style="padding:14px 18px;background:rgba(99,102,241,0.08);border-radius:16px 16px 16px 4px;border:1px solid rgba(99,102,241,0.15);max-width:90%">
+              <p style="font-size:14px;color:var(--light);margin:0">🕐 Slow hour alert! Your favorite salon has <strong>zero wait time</strong> right now. Walk in for an instant ₹100 discount!</p>
+            </div>
+            <div style="padding:14px 18px;background:rgba(236,72,153,0.08);border-radius:16px 16px 16px 4px;border:1px solid rgba(236,72,153,0.15);max-width:90%">
+              <p style="font-size:14px;color:var(--light);margin:0">✨ Your loyalty balance: <strong>240 tokens</strong>. That's a free hair wash! Visit this week to redeem before they expire.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:20px">
+            <ul class="feature-list" style="gap:8px">
+              <li>AI-powered visit pattern analysis and prediction</li>
+              <li>Auto-triggered WhatsApp + push notification campaigns</li>
+              <li>"Haven't visited? Come back!" personalized reminders</li>
+              <li>Dynamic discounts during slow periods to fill idle chairs</li>
+              <li>Token/loyalty balance expiry nudges for urgency</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- NFC Loyalty -->
+        <div class="card-glow mb-40">
+          <h3 style="color:var(--accent2);margin-bottom:16px">💳 NFC Loyalty Wallets</h3>
+          <p style="font-size:15px;margin-bottom:20px">Physical NFC loyalty cards that customers tap to pay, earn, and redeem — creating <strong style="color:var(--white)">stored-value lock-in.</strong></p>
+          <ul class="feature-list check-list">
+            <li>Tap-based NFC cards securely deduct payments and loyalty tokens</li>
+            <li>Payment can be deducted via tap across phone/card flow</li>
+            <li>Token/credit balance can be used and deducted directly</li>
+            <li>Improves retention and repeat visit frequency</li>
+            <li>Stored-value creates customer lock-in for recurring revenue</li>
+            <li>Physical card = constant brand reminder in wallet</li>
+          </ul>
+        </div>
+
+        <!-- Idle-Time Engine -->
+        <div class="card mb-40" style="border-left:3px solid var(--accent2)">
+          <div class="card-icon icon-amber">🔥</div>
+          <h4>Idle-Time Monetization Engine</h4>
+          <p style="font-size:15px">When a salon is idle, offers/discounts are <strong style="color:var(--white)">automatically promoted</strong> to nearby customers. Customers see time-sensitive offers. This fills unused capacity and increases owner revenue.</p>
+        </div>
+
+        <!-- Future: Digital Marketing -->
+        <div class="card" style="border-left:3px solid var(--pink)">
+          <div class="card-icon icon-pink">📣</div>
+          <h4>Future: Digital Marketing Integration</h4>
+          <p style="font-size:15px">Planned integration allows salons to run optimized <strong style="color:var(--white)">local digital marketing campaigns</strong> directly through our platform. Leverages our data extraction scheduler that filters and benchmarks nearby competitor ratings.</p>
+          <div class="mt-20">
+            <span class="pill pill-pink">Social Ads</span>
+            <span class="pill pill-pink">Google Local</span>
+            <span class="pill pill-pink">WhatsApp Campaigns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Smart Analysis Pipeline -->
+    <div class="card-glow mt-60 reveal text-center" style="padding:48px">
+      <h3 style="margin-bottom:32px;color:var(--accent)">AI Smart Analysis → Scheduler → Trigger Pipeline</h3>
+      <div class="flow">
+        <div class="flow-node" style="border-color:rgba(99,102,241,0.3)">📊 Data Collection<br><small style="color:var(--gray)">From all salons</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(6,182,212,0.3)">🤖 AI Analysis<br><small style="color:var(--gray)">Pattern detection</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(16,185,129,0.3)">⏰ Scheduler<br><small style="color:var(--gray)">Automated triggers</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(245,158,11,0.3)">📲 Multi-Channel<br><small style="color:var(--gray)">WhatsApp / Push / SMS</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(236,72,153,0.3)">🎯 Conversion<br><small style="color:var(--gray)">Booking / Visit</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7: RBAC STRUCTURE
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="rbac" class="section-border">
+  <div class="bg-gradient-center"></div>
+  <div class="container">
+    <div class="tag">Slide 07</div>
+    <h2 class="reveal">Enterprise-Grade<br><span class="text-gradient">Role-Based Access Control</span></h2>
+    <p class="large reveal mb-40">Every user type has a tailored interface and permission scope. Security, usability, and operational clarity are enforced at every level.</p>
+
+    <div class="grid-4 reveal" style="gap:24px">
+      <!-- Owner -->
+      <div class="role-card role-owner">
+        <div class="role-badge">Owner</div>
+        <div style="margin-top:28px">
+          <div style="font-size:36px;margin-bottom:16px">👑</div>
+          <h4 style="color:var(--primary)">Salon Owner</h4>
+          <p style="font-size:14px;margin-bottom:16px">Full operational and business control</p>
+          <ul class="feature-list" style="gap:6px">
+            <li style="font-size:13px">Multi-salon management dashboard</li>
+            <li style="font-size:13px">Financial reports & P&L statements</li>
+            <li style="font-size:13px">Staff performance analytics</li>
+            <li style="font-size:13px">Offer & discount configuration</li>
+            <li style="font-size:13px">Inventory & procurement oversight</li>
+            <li style="font-size:13px">Revenue & utilization reports</li>
+            <li style="font-size:13px">Digital marketing controls</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Admin -->
+      <div class="role-card role-admin">
+        <div class="role-badge">Admin</div>
+        <div style="margin-top:28px">
+          <div style="font-size:36px;margin-bottom:16px">⚙️</div>
+          <h4 style="color:var(--accent)">Admin</h4>
+          <p style="font-size:14px;margin-bottom:16px">Execution & operational management</p>
+          <ul class="feature-list" style="gap:6px">
+            <li style="font-size:13px">Staff scheduling & roster</li>
+            <li style="font-size:13px">Queue management controls</li>
+            <li style="font-size:13px">Inventory stock operations</li>
+            <li style="font-size:13px">Service catalog management</li>
+            <li style="font-size:13px">Customer issue resolution</li>
+            <li style="font-size:13px">Daily operations dashboard</li>
+            <li style="font-size:13px">Billing & invoicing oversight</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Staff -->
+      <div class="role-card role-staff">
+        <div class="role-badge">Staff</div>
+        <div style="margin-top:28px">
+          <div style="font-size:36px;margin-bottom:16px">✂️</div>
+          <h4 style="color:var(--green)">Staff / Barber</h4>
+          <p style="font-size:14px;margin-bottom:16px">Assigned workflows & task execution</p>
+          <ul class="feature-list" style="gap:6px">
+            <li style="font-size:13px">View assigned appointments</li>
+            <li style="font-size:13px">Scan QR to start service</li>
+            <li style="font-size:13px">Toggle availability status</li>
+            <li style="font-size:13px">View personal performance stats</li>
+            <li style="font-size:13px">Commission tracking</li>
+            <li style="font-size:13px">Break management</li>
+            <li style="font-size:13px">Limited scope vs owner/admin</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Customer -->
+      <div class="role-card role-customer">
+        <div class="role-badge">Customer</div>
+        <div style="margin-top:28px">
+          <div style="font-size:36px;margin-bottom:16px">👤</div>
+          <h4 style="color:var(--accent2)">Customer</h4>
+          <p style="font-size:14px;margin-bottom:16px">Discovery, booking & loyalty</p>
+          <ul class="feature-list" style="gap:6px">
+            <li style="font-size:13px">Discover & compare nearby salons</li>
+            <li style="font-size:13px">Book online & join live queue</li>
+            <li style="font-size:13px">AI hairstyle preview</li>
+            <li style="font-size:13px">View real-time wait times</li>
+            <li style="font-size:13px">Write reviews & ratings</li>
+            <li style="font-size:13px">NFC loyalty card usage</li>
+            <li style="font-size:13px">Consume offers & discounts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8: BUSINESS MODEL & COMPETITIVE ADVANTAGE
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="business" class="section-border">
+  <div class="bg-gradient-tl"></div>
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="tag">Slide 08</div>
+    <h2 class="reveal">Business Model<br><span class="text-gradient">&amp; Competitive Advantage</span></h2>
+    <p class="large reveal mb-40">A hybrid monetization model that scales with our partners — capturing value at every layer of the salon economy.</p>
+
+    <div class="grid-3 reveal">
+      <div class="card-glow" style="text-align:center">
+        <div style="font-size:40px;margin-bottom:16px">💎</div>
+        <h4 style="color:var(--primary)">SaaS Subscription</h4>
+        <p style="font-size:15px;text-align:center;margin:0 auto">An affordable baseline monthly fee for core operational software, providing a <strong style="color:var(--white)">highly sticky B2B revenue stream</strong>.</p>
+        <div class="mt-20">
+          <span class="pill pill-blue">Recurring Revenue</span>
+          <span class="pill pill-blue">Low Churn</span>
+        </div>
+      </div>
+
+      <div class="card-glow" style="text-align:center">
+        <div style="font-size:40px;margin-bottom:16px">🌐</div>
+        <h4 style="color:var(--accent)">Marketplace Take-Rate</h4>
+        <p style="font-size:15px;text-align:center;margin:0 auto">A targeted commission <strong style="color:var(--white)">strictly on net-new bookings</strong> routed through our dynamic yield engine — not on existing customers.</p>
+        <div class="mt-20">
+          <span class="pill pill-cyan">Performance-Based</span>
+          <span class="pill pill-cyan">Fair Model</span>
+        </div>
+      </div>
+
+      <div class="card-glow" style="text-align:center">
+        <div style="font-size:40px;margin-bottom:16px">💳</div>
+        <h4 style="color:var(--accent2)">Hardware / Fintech</h4>
+        <p style="font-size:15px;text-align:center;margin:0 auto">Transaction fees via <strong style="color:var(--white)">NFC tap-to-pay</strong> and stored value <strong style="color:var(--white)">token breakage</strong>. Additional revenue from loyalty wallet infrastructure.</p>
+        <div class="mt-20">
+          <span class="pill pill-amber">NFC Revenue</span>
+          <span class="pill pill-amber">Token Breakage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue Levers -->
+    <div class="card-glow mt-60 reveal">
+      <h3 style="color:var(--accent);margin-bottom:24px">Monetization Levers</h3>
+      <div class="grid-3" style="gap:16px">
+        <div class="card-dark">
+          <h4 style="font-size:15px">🔄 Subscription Revenue</h4>
+          <p style="font-size:14px">Monthly/annual SaaS plans for salon management modules. Tiered pricing by salon size.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:15px">📈 Marketplace Commission</h4>
+          <p style="font-size:14px">Take-rate on new customer bookings via discovery. Fair model — no tax on existing clients.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:15px">💰 Loyalty/Token Revenue</h4>
+          <p style="font-size:14px">Token breakage, NFC card sales, transaction processing fees on every tap payment.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:15px">🤖 Premium AI Modules</h4>
+          <p style="font-size:14px">NanoBanana API hairstyle preview as premium upsell. AI reports and analytics upgrades.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:15px">📣 Digital Marketing Revenue</h4>
+          <p style="font-size:14px">Future: salons run ad campaigns through our platform. We charge for campaign management.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:15px">📊 Data & Insights</h4>
+          <p style="font-size:14px">Aggregate market intelligence sold to beauty brands. Trend analysis from salon network data.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Moat -->
+    <div class="card-glow mt-40 reveal" style="border-left:4px solid var(--primary)">
+      <h3 style="color:var(--primary);margin-bottom:16px">🏰 The Competitive Moat</h3>
+      <p style="font-size:16px;max-width:none">Unlike legacy platforms (e.g., Zenoti) that are too expensive for SMBs, or pure marketplaces that squeeze margins, <strong style="color:var(--white)">we provide the operational wedge first, then layer on demand generation</strong>. Salon owners feel immediate value from utilization and reporting — then stay for the marketplace effects.</p>
+      <div class="grid-3 mt-20" style="gap:12px">
+        <div style="padding:12px 16px;background:rgba(99,102,241,0.08);border-radius:10px;text-align:center">
+          <strong style="font-size:14px;color:var(--primary)">Operations First</strong>
+          <p style="font-size:13px;margin:4px 0 0">Immediate ROI from day one</p>
+        </div>
+        <div style="padding:12px 16px;background:rgba(6,182,212,0.08);border-radius:10px;text-align:center">
+          <strong style="font-size:14px;color:var(--accent)">Network Effects</strong>
+          <p style="font-size:13px;margin:4px 0 0">More salons → more customers → more salons</p>
+        </div>
+        <div style="padding:12px 16px;background:rgba(16,185,129,0.08);border-radius:10px;text-align:center">
+          <strong style="font-size:14px;color:var(--green)">Data Flywheel</strong>
+          <p style="font-size:13px;margin:4px 0 0">Better data → better AI → better retention</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 9: THE MARKET OPPORTUNITY
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="market" class="section-border">
+  <div class="bg-gradient-br"></div>
+  <div class="bg-dots"></div>
+  <div class="container">
+    <div class="tag">Slide 09</div>
+    <h2 class="reveal">The Market<br><span class="text-gradient3">Opportunity</span></h2>
+    <p class="large reveal mb-40">We are targeting a massive, fast-growing sector undergoing rapid digital transformation. The beauty and personal care industry is one of the largest consumer segments globally.</p>
+
+    <div class="grid-3 reveal mb-60">
+      <div class="stat-box" style="border-color:rgba(99,102,241,0.3)">
+        <div class="stat-number text-gradient">$28B</div>
+        <div class="stat-label">India Beauty & Personal Care Market (2024)</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(6,182,212,0.3)">
+        <div class="stat-number" style="color:var(--accent)">$48.5B</div>
+        <div class="stat-label">Projected Market by 2033</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(16,185,129,0.3)">
+        <div class="stat-number" style="color:var(--green)">46-50%</div>
+        <div class="stat-label">Bookings Happening Outside Business Hours</div>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div>
+        <div class="card-glow">
+          <h3 style="color:var(--accent);margin-bottom:20px">Market Sizing</h3>
+          
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label" style="color:var(--primary)">TAM</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:100%;background:var(--gradient)">$48.5B</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="color:var(--accent)">SAM</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:40%;background:linear-gradient(135deg,#06b6d4,#10b981)">$8.2B</div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label" style="color:var(--green)">SOM</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:12%;background:linear-gradient(135deg,#10b981,#34d399)">$820M</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:16px;background:var(--dark);border-radius:12px">
+            <p style="font-size:14px;margin:0"><strong style="color:var(--primary)">TAM:</strong> Total beauty & personal care market in India (projected 2033)</p>
+            <p style="font-size:14px;margin:4px 0 0"><strong style="color:var(--accent)">SAM:</strong> Digital-ready salon services segment with tech adoption potential</p>
+            <p style="font-size:14px;margin:4px 0 0"><strong style="color:var(--green)">SOM:</strong> Addressable market in metro + tier-1 cities in first 3 years</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card-glow">
+          <h3 style="color:var(--accent2);margin-bottom:20px">Why Now?</h3>
+          <ul class="num-list">
+            <li><div><strong style="color:var(--white)">Digital Transformation Wave</strong><br><span style="color:var(--gray)">46-50% of salon bookings now happen outside business hours via digital interfaces — proving 24/7 automated booking is essential.</span></div></li>
+            <li><div><strong style="color:var(--white)">Massive Unorganized Market</strong><br><span style="color:var(--gray)">90% of India's salon market is unorganized — enormous greenfield for digital solutions.</span></div></li>
+            <li><div><strong style="color:var(--white)">SMB Tech Adoption</strong><br><span style="color:var(--gray)">Post-pandemic acceleration of digital tool adoption by small businesses across India.</span></div></li>
+            <li><div><strong style="color:var(--white)">UPI & NFC Infrastructure</strong><br><span style="color:var(--gray)">India's payments infrastructure (UPI, NFC) enables seamless digital-first loyalty and transactions.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Market Dynamics -->
+    <div class="grid-4 mt-40 reveal">
+      <div class="card-dark text-center">
+        <div style="font-size:28px;margin-bottom:8px">🏪</div>
+        <div class="stat-number" style="font-size:28px;color:var(--primary)">4M+</div>
+        <div class="stat-label">Salons in India</div>
+      </div>
+      <div class="card-dark text-center">
+        <div style="font-size:28px;margin-bottom:8px">📈</div>
+        <div class="stat-number" style="font-size:28px;color:var(--accent)">18%</div>
+        <div class="stat-label">Annual Industry Growth</div>
+      </div>
+      <div class="card-dark text-center">
+        <div style="font-size:28px;margin-bottom:8px">💰</div>
+        <div class="stat-number" style="font-size:28px;color:var(--green)">$3,200</div>
+        <div class="stat-label">Avg. Salon Monthly Revenue</div>
+      </div>
+      <div class="card-dark text-center">
+        <div style="font-size:28px;margin-bottom:8px">🚫</div>
+        <div class="stat-number" style="font-size:28px;color:var(--red)">&lt;5%</div>
+        <div class="stat-label">Using Any Digital Tool</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 10: COMPETITIVE LANDSCAPE
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="competition" class="section-border">
+  <div class="bg-gradient-tl"></div>
+  <div class="container">
+    <div class="tag">Slide 10</div>
+    <h2 class="reveal">Competitive<br><span class="text-gradient2">Landscape</span></h2>
+    <p class="large reveal mb-40">SalonFlow is positioned as a practical, value-driven alternative to high-cost CRM models with stronger local relevance and more revenue-impact features.</p>
+
+    <!-- Comparison Table -->
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th style="text-align:center">SalonFlow</th>
+            <th style="text-align:center">Fresha</th>
+            <th style="text-align:center">Booksy</th>
+            <th style="text-align:center">Mindbody</th>
+            <th style="text-align:center">Zenoti</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Reported Revenue Scale</strong></td>
+            <td style="text-align:center"><span class="badge badge-blue">Early Stage</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">~$100M+</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">~$100M+</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">$300M+</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">$200M+</span></td>
+          </tr>
+          <tr>
+            <td><strong>Live Queue Monitor</strong></td>
+            <td style="text-align:center">✅ Real-time</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Limited</td>
+          </tr>
+          <tr>
+            <td><strong>Salon Discovery Marketplace</strong></td>
+            <td style="text-align:center">✅ Like Zomato</td>
+            <td style="text-align:center">✅ Marketplace</td>
+            <td style="text-align:center">✅ Basic</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+          </tr>
+          <tr>
+            <td><strong>Live Wait-Time Visibility</strong></td>
+            <td style="text-align:center">✅ Predictive</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+          </tr>
+          <tr>
+            <td><strong>AI Hair Design Preview</strong></td>
+            <td style="text-align:center">✅ NanoBanana</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+          </tr>
+          <tr>
+            <td><strong>NFC Loyalty Wallet</strong></td>
+            <td style="text-align:center">✅ Tap-to-Pay</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Basic</td>
+            <td style="text-align:center">⚠️ Gift cards</td>
+          </tr>
+          <tr>
+            <td><strong>Idle-Time Auto Discounts</strong></td>
+            <td style="text-align:center">✅ Automated</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+          </tr>
+          <tr>
+            <td><strong>AI Staff Performance Reports</strong></td>
+            <td style="text-align:center">✅ Auto-generated</td>
+            <td style="text-align:center">⚠️ Manual</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Report builder</td>
+            <td style="text-align:center">✅ Enterprise</td>
+          </tr>
+          <tr>
+            <td><strong>Auto Inventory Deduction</strong></td>
+            <td style="text-align:center">✅ Scheduler-based</td>
+            <td style="text-align:center">⚠️ Manual</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Basic</td>
+            <td style="text-align:center">✅ Enterprise</td>
+          </tr>
+          <tr>
+            <td><strong>WhatsApp AI Re-engagement</strong></td>
+            <td style="text-align:center">✅ Smart triggers</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Email only</td>
+            <td style="text-align:center">⚠️ SMS only</td>
+          </tr>
+          <tr>
+            <td><strong>QR Code Check-in</strong></td>
+            <td style="text-align:center">✅ Native</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">❌</td>
+            <td style="text-align:center">⚠️ Add-on</td>
+          </tr>
+          <tr>
+            <td><strong>Customer Reviews</strong></td>
+            <td style="text-align:center">✅ Verified</td>
+            <td style="text-align:center">✅</td>
+            <td style="text-align:center">✅</td>
+            <td style="text-align:center">⚠️</td>
+            <td style="text-align:center">❌</td>
+          </tr>
+          <tr>
+            <td><strong>SMB Pricing Model</strong></td>
+            <td style="text-align:center"><span class="badge badge-green">Affordable</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">20% new client fee</span></td>
+            <td style="text-align:center"><span class="badge badge-amber">Subscription + boost</span></td>
+            <td style="text-align:center"><span class="badge badge-red">Expensive</span></td>
+            <td style="text-align:center"><span class="badge badge-red">Enterprise-only</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Competitor Revenue Context -->
+    <div class="grid-4 mt-40 reveal">
+      <div class="card-dark">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="comp-logo" style="background:rgba(99,102,241,0.15);color:var(--primary)">S</div>
+          <div>
+            <h4 style="margin:0;font-size:15px">SalonFlow</h4>
+            <span style="font-size:12px;color:var(--gray)">Our Platform</span>
+          </div>
+        </div>
+        <p style="font-size:13px">Affordable SaaS + fair take-rate on <em>net-new</em> bookings only. Better ROI through idle-time fill and utilization optimization.</p>
+      </div>
+      <div class="card-dark">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="comp-logo" style="background:rgba(16,185,129,0.15);color:var(--green)">F</div>
+          <div>
+            <h4 style="margin:0;font-size:15px">Fresha</h4>
+            <span style="font-size:12px;color:var(--gray)">~$100M+ Revenue</span>
+          </div>
+        </div>
+        <p style="font-size:13px">Known for commission-heavy model — e.g., first-time booking fees in many markets. Heavy 20% take on new marketplace clients.</p>
+      </div>
+      <div class="card-dark">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="comp-logo" style="background:rgba(6,182,212,0.15);color:var(--accent)">B</div>
+          <div>
+            <h4 style="margin:0;font-size:15px">Booksy</h4>
+            <span style="font-size:12px;color:var(--gray)">~$100M+ Revenue</span>
+          </div>
+        </div>
+        <p style="font-size:13px">Subscription + paid visibility/boosting style monetization. Primarily booking-focused, limited operations depth.</p>
+      </div>
+      <div class="card-dark">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div class="comp-logo" style="background:rgba(245,158,11,0.15);color:var(--accent2)">M</div>
+          <div>
+            <h4 style="margin:0;font-size:15px">Mindbody</h4>
+            <span style="font-size:12px;color:var(--gray)">$300M+ Revenue</span>
+          </div>
+        </div>
+        <p style="font-size:13px">Higher-tier SMB/enterprise pricing model. Too expensive for most Indian salons. Historically much larger scale.</p>
+      </div>
+    </div>
+
+    <!-- Positioning Statement -->
+    <div class="card-glow mt-40 reveal" style="text-align:center;padding:40px">
+      <h3 style="color:var(--accent);margin-bottom:12px">Our Positioning</h3>
+      <p style="font-size:18px;max-width:800px;margin:0 auto;color:var(--light)">
+        Better ROI for salons through idle-time fill and utilization optimization. Ecosystem discovery + reviews + live wait-time — <strong style="color:var(--white)">not just CRM forms</strong>. NFC loyalty and token deduction for retention. Practical role-based operations for every stakeholder.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 11: ALL PRODUCT MODULES
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="modules" class="section-border">
+  <div class="bg-gradient-center"></div>
+  <div class="bg-dots"></div>
+  <div class="container">
+    <div class="tag">Slide 11</div>
+    <h2 class="reveal">Complete Product<br><span class="text-gradient">Module Overview</span></h2>
+    <p class="large reveal mb-40">Nine integrated modules working together as one unified platform. Each module solves a specific operational pain point while contributing to the overall flywheel.</p>
+
+    <div class="grid-3 reveal">
+      <!-- Module 1 -->
+      <div class="card">
+        <div class="card-icon icon-blue">📱</div>
+        <h4>01. Smart Booking Engine</h4>
+        <p style="font-size:14px">Online + walk-in booking merged into single queue. QR code check-in at storefront. Dynamic time slots with real-time availability. Push notifications for queue updates. Suggests optimal arrival time based on live wait.</p>
+      </div>
+
+      <!-- Module 2 -->
+      <div class="card">
+        <div class="card-icon icon-cyan">🔍</div>
+        <h4>02. Salon Discovery Marketplace</h4>
+        <p style="font-size:14px">Near-me salon search like Zomato. Filter by rating, distance, wait-time, services. Live queue visibility across all network salons. Scheduler extracts data from each salon for comparison. Map-based interactive browsing.</p>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="card">
+        <div class="card-icon icon-green">⚡</div>
+        <h4>03. Live Queue Intelligence</h4>
+        <p style="font-size:14px">Real-time queue monitoring with 10-second polling. Barber availability toggle (available/busy/break). Smart leave-time suggestion for customers. Walk-in + online merge with zero conflicts. Push notifications when turn approaches.</p>
+      </div>
+
+      <!-- Module 4 -->
+      <div class="card">
+        <div class="card-icon icon-amber">🔥</div>
+        <h4>04. Idle-Time Yield Engine</h4>
+        <p style="font-size:14px">Auto-detects idle chair time across the salon. Automatically pushes time-sensitive discounts to nearby customers. Dynamic pricing during off-peak hours. Maximizes gross profit margin by filling dead slots. Revenue recovery from otherwise lost capacity.</p>
+      </div>
+
+      <!-- Module 5 -->
+      <div class="card">
+        <div class="card-icon icon-pink">🤖</div>
+        <h4>05. AI Hair Design (NanoBanana)</h4>
+        <p style="font-size:14px">Face-shape analysis for personalized recommendations. Hair design/preview experience via NanoBanana API. Customers get style confidence before booking. 3× boost in booking conversion. Premium positioning for salons.</p>
+      </div>
+
+      <!-- Module 6 -->
+      <div class="card">
+        <div class="card-icon icon-orange">💳</div>
+        <h4>06. NFC Loyalty & Payments</h4>
+        <p style="font-size:14px">Physical NFC loyalty cards — tap to pay. Token/credit balance stored and deducted on tap. Loyalty points earned per visit/spend. Multiple payment modes: NFC, UPI, cash, card. Stored-value lock-in for recurring visits.</p>
+      </div>
+
+      <!-- Module 7 -->
+      <div class="card">
+        <div class="card-icon icon-blue">📊</div>
+        <h4>07. Staff Performance Intelligence</h4>
+        <p style="font-size:14px">AI-generated daily & monthly barber reports. Services rendered, products sold, efficiency metrics. Commission tracking and payout automation. Most productive staff identification. Training & incentive decision support. Weekly and monthly analytics per barber.</p>
+      </div>
+
+      <!-- Module 8 -->
+      <div class="card">
+        <div class="card-icon icon-cyan">📦</div>
+        <h4>08. Inventory & Stock Management</h4>
+        <p style="font-size:14px">Automated inventory deduction via background scheduler. Low-stock alerts for management. Retail product and back-bar consumable tracking. Product sales tied to service records. Procurement insights from usage trends.</p>
+      </div>
+
+      <!-- Module 9 -->
+      <div class="card">
+        <div class="card-icon icon-green">🧾</div>
+        <h4>09. Billing, Invoicing & Reviews</h4>
+        <p style="font-size:14px">Auto-generated invoices on service completion. GST-ready billing with service + product breakdown. Customer spending history and lifetime value. Verified review system post-service. Rating aggregation for marketplace trust layer.</p>
+      </div>
+    </div>
+
+    <!-- Additional Automation Layer -->
+    <div class="card-glow mt-60 reveal">
+      <h3 style="color:var(--accent);margin-bottom:20px">🔄 Background Scheduler & AI Automation Layer</h3>
+      <p style="font-size:16px;max-width:none;margin-bottom:24px">Running persistently behind all modules, the scheduler and AI engine automate critical workflows that would otherwise require manual intervention:</p>
+      <div class="grid-3" style="gap:16px">
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--primary)">📲 WhatsApp Re-engagement</h4>
+          <p style="font-size:13px">Analyzes visit patterns → triggers personalized "come back" messages, discount nudges, and loyalty expiry reminders automatically.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--accent)">📦 Inventory Auto-Deduction</h4>
+          <p style="font-size:13px">As services are performed, scheduler deducts products. Sends low-stock alerts. Tracks back-bar consumables. For big salons at scale.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--green)">📊 AI Report Generation</h4>
+          <p style="font-size:13px">AI wrapper generates weekly/monthly barber performance reports. Sold products, service count, revenue per staff — all automated.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--accent2)">🔍 Network Data Extraction</h4>
+          <p style="font-size:13px">Scheduler collects data from each salon in the network for marketplace sorting, filtering, and live availability updates.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--pink)">🔥 Idle-Time Detection & Promotion</h4>
+          <p style="font-size:13px">Detects idle chairs automatically and pushes time-sensitive offers to nearby customers via push notifications and WhatsApp.</p>
+        </div>
+        <div class="card-dark">
+          <h4 style="font-size:14px;color:var(--primary)">📣 Future: Digital Marketing Automation</h4>
+          <p style="font-size:13px">Planned: auto-run social media ads and local campaigns for salons directly through platform. Leverages our data for targeting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 12: VC PITCH RELEVANCE & ROADMAP
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="roadmap" class="section-border">
+  <div class="bg-gradient-br"></div>
+  <div class="bg-grid"></div>
+  <div class="container">
+    <div class="tag">Slide 12</div>
+    <h2 class="reveal">Why This Is<br><span class="text-gradient">VC-Relevant</span></h2>
+    <p class="large reveal mb-40">SalonFlow has clear defensible moats, strong unit economics potential, and a massive addressable market with multiple expansion levers.</p>
+
+    <div class="grid-2 reveal mb-60">
+      <div>
+        <div class="card-glow" style="height:100%">
+          <h3 style="color:var(--primary);margin-bottom:24px">Investment Thesis</h3>
+          <ul class="num-list">
+            <li><div><strong style="color:var(--white)">Large & Fragmented Market</strong><br><span style="color:var(--gray)">Low digital maturity in most regions. $48.5B market growing at 18% CAGR. 90% unorganized in India alone.</span></div></li>
+            <li><div><strong style="color:var(--white)">Clear Monetization Levers</strong><br><span style="color:var(--gray)">Subscription + loyalty/token usage + premium modules + marketplace take-rate + future digital marketing.</span></div></li>
+            <li><div><strong style="color:var(--white)">Strong Operational Wedge</strong><br><span style="color:var(--gray)">Owners feel immediate value from utilization and reporting. Reduces churn and builds switching costs.</span></div></li>
+            <li><div><strong style="color:var(--white)">Powerful Network Effects</strong><br><span style="color:var(--gray)">More salons attract more customers → more customers attract more salons. Marketplace flywheel compounds.</span></div></li>
+            <li><div><strong style="color:var(--white)">Clear Expansion Path</strong><br><span style="color:var(--gray)">From salon management → marketplace → loyalty infrastructure → digital marketing platform.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="card-glow" style="height:100%">
+          <h3 style="color:var(--accent2);margin-bottom:24px">Product Roadmap</h3>
+          <div class="timeline">
+            <div class="tl-item">
+              <h4 style="font-size:15px">Phase 1 — Foundation <span style="color:var(--gray);font-weight:400">(Current)</span></h4>
+              <p style="font-size:14px">Core booking engine, live queue monitor, QR check-in, RBAC, invoicing, staff management, salon profiles, ratings & reviews.</p>
+            </div>
+            <div class="tl-item">
+              <h4 style="font-size:15px">Phase 2 — Intelligence Layer</h4>
+              <p style="font-size:14px">AI barber performance reports, idle-time yield engine, automated inventory scheduler, NanoBanana AI hair design integration.</p>
+            </div>
+            <div class="tl-item">
+              <h4 style="font-size:15px">Phase 3 — Marketplace & Loyalty</h4>
+              <p style="font-size:14px">Full consumer discovery marketplace, NFC loyalty wallets, token economy, leave-time suggestions, network-wide data extraction.</p>
+            </div>
+            <div class="tl-item">
+              <h4 style="font-size:15px">Phase 4 — Automation & Retention</h4>
+              <p style="font-size:14px">WhatsApp AI re-engagement scheduler, push notification campaigns, dynamic discount triggers, smart analytics dashboard.</p>
+            </div>
+            <div class="tl-item">
+              <h4 style="font-size:15px">Phase 5 — Growth Platform</h4>
+              <p style="font-size:14px">Digital marketing integration for salons, competitor benchmarking, social media campaign automation, brand partnership marketplace.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GTM Strategy -->
+    <div class="card-glow reveal mb-60">
+      <h3 style="color:var(--accent);margin-bottom:24px">Go-to-Market Strategy</h3>
+      <div class="grid-4" style="gap:16px">
+        <div class="card-dark text-center" style="padding:24px">
+          <div style="font-size:32px;margin-bottom:12px">🏙️</div>
+          <h4 style="font-size:14px">Metro Launch</h4>
+          <p style="font-size:13px">Start with top 5 metro cities where digital readiness and salon density are highest.</p>
+        </div>
+        <div class="card-dark text-center" style="padding:24px">
+          <div style="font-size:32px;margin-bottom:12px">🤝</div>
+          <h4 style="font-size:14px">Salon-First Onboarding</h4>
+          <p style="font-size:13px">Operations wedge → prove ROI → unlock marketplace features as salon count grows.</p>
+        </div>
+        <div class="card-dark text-center" style="padding:24px">
+          <div style="font-size:32px;margin-bottom:12px">📱</div>
+          <h4 style="font-size:14px">Consumer Pull</h4>
+          <p style="font-size:13px">Marketplace discovery + live wait times create consumer demand that pulls more salons in.</p>
+        </div>
+        <div class="card-dark text-center" style="padding:24px">
+          <div style="font-size:32px;margin-bottom:12px">🌏</div>
+          <h4 style="font-size:14px">Tier-2 Expansion</h4>
+          <p style="font-size:13px">After metro proof, expand to tier-2 cities where 90% of the unorganized market exists.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Network Effects Diagram -->
+    <div class="card-glow reveal text-center" style="padding:48px">
+      <h3 style="margin-bottom:32px;color:var(--accent)">Network Effect Flywheel</h3>
+      <div class="flow">
+        <div class="flow-node" style="border-color:rgba(99,102,241,0.3)">🏪 More Salons<br><small style="color:var(--gray)">Join the network</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(6,182,212,0.3)">📊 Better Data<br><small style="color:var(--gray)">More comparisons</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(16,185,129,0.3)">👥 More Customers<br><small style="color:var(--gray)">Discovery value</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(245,158,11,0.3)">💰 More Revenue<br><small style="color:var(--gray)">For salon partners</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-color:rgba(236,72,153,0.3)">🔁 More Salons<br><small style="color:var(--gray)">Word-of-mouth</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 13: CLOSING
+     ═══════════════════════════════════════════════════════════════ -->
+<section id="closing" style="min-height:100vh;background:linear-gradient(180deg,var(--dark) 0%,var(--dark2) 50%,var(--dark) 100%)">
+  <div class="bg-gradient-center"></div>
+  <div class="bg-grid"></div>
+  <div class="container text-center">
+    <div class="tag-pill">Closing</div>
+    <h1 class="reveal" style="margin-bottom:32px"><span class="text-gradient">SalonFlow</span></h1>
+    <h2 class="reveal" style="font-size:clamp(20px,3vw,32px);font-weight:600;color:var(--light);letter-spacing:-0.5px;max-width:900px;margin:0 auto 40px">
+      The operating and growth platform for salons that combines live booking intelligence, salon discovery, reviews, AI hair design, NFC loyalty payments, and owner-grade performance analytics to maximize utilization and revenue.
+    </h2>
+
+    <div class="grid-3 reveal mt-40" style="max-width:800px;margin-left:auto;margin-right:auto">
+      <div class="stat-box" style="border-color:rgba(99,102,241,0.3)">
+        <div class="stat-number" style="font-size:32px" class="text-gradient">Operations</div>
+        <div class="stat-label">Full business OS for salons</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(6,182,212,0.3)">
+        <div class="stat-number" style="font-size:32px;color:var(--accent)">Discovery</div>
+        <div class="stat-label">Zomato-style marketplace</div>
+      </div>
+      <div class="stat-box" style="border-color:rgba(16,185,129,0.3)">
+        <div class="stat-number" style="font-size:32px;color:var(--green)">Intelligence</div>
+        <div class="stat-label">AI-powered growth engine</div>
+      </div>
+    </div>
+
+    <div class="reveal mt-60" style="max-width:700px;margin-left:auto;margin-right:auto">
+      <div style="padding:32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px">
+        <p style="font-size:16px;color:var(--light);max-width:none;text-align:center;margin:0">
+          <strong style="font-size:18px;color:var(--white);display:block;margin-bottom:12px">Full Product Vision</strong>
+          A combined platform of <strong style="color:var(--primary)">operations</strong> + <strong style="color:var(--accent)">discovery</strong> + <strong style="color:var(--accent2)">loyalty</strong> + <strong style="color:var(--green)">performance intelligence</strong> — built to increase bookings, reduce idle chair time, improve customer experience, and give owners complete operational control.
+        </p>
+      </div>
+    </div>
+
+    <div class="reveal mt-40" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="pill pill-blue">Live Queue</span>
+      <span class="pill pill-cyan">Discovery</span>
+      <span class="pill pill-green">Reviews</span>
+      <span class="pill pill-amber">NFC Loyalty</span>
+      <span class="pill pill-pink">AI Hair Design</span>
+      <span class="pill pill-blue">RBAC</span>
+      <span class="pill pill-cyan">Idle-Time Engine</span>
+      <span class="pill pill-green">Staff Reports</span>
+      <span class="pill pill-amber">Auto Inventory</span>
+      <span class="pill pill-pink">WhatsApp AI</span>
+      <span class="pill pill-blue">QR Check-in</span>
+      <span class="pill pill-cyan">Dynamic Slots</span>
+      <span class="pill pill-green">Push Notifications</span>
+      <span class="pill pill-amber">Token Economy</span>
+      <span class="pill pill-pink">Digital Marketing</span>
+    </div>
+
+    <p class="reveal mt-60 mx-auto text-center" style="font-size:14px;color:var(--gray)">
+      Confidential · SalonFlow · 2026
+    </p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SCROLL REVEAL SCRIPT
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(section => navObserver.observe(section));
+});
+</script>
+
+</body>
+</html>
